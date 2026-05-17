@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description"
+    content="PrintIt — Campus Print Shop. From your laptop to your hands, fast. Order prints, stationery, and get hostel delivery." />
+  <title>PrintIt 🖨️ — Campus Print Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── TOAST CONTAINER ──────────────────────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <!-- ── NAVBAR ───────────────────────────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <div class="navbar-logo" onclick="showPage(isLoggedIn()?'home':'landing')">🖨️ PrintIt</div>
+      <div class="navbar-links" id="nav-links">
+        <button class="navbar-link" data-page="home" onclick="showPage('home')">Home</button>
+        <button class="navbar-link" data-page="shop" onclick="showPage('shop')">Shop 🛒</button>
+        <button class="navbar-link" data-page="tracker" onclick="showPage('tracker')">Track Order</button>
+        <button class="navbar-link" data-page="printbot" onclick="showPage('printbot')">Ask PrintBot 🤖</button>
+        <button class="navbar-link" data-page="profile" onclick="showPage('profile')">About</button>
+      </div>
+      <div class="navbar-right" id="nav-right"></div>
+      <button class="hamburger" onclick="openMobileNav()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE NAV ───────────────────────────────────────────────────────────── -->
+  <div class="mobile-nav hidden" id="mobile-nav">
+    <div class="mobile-nav-drawer">
+      <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+      <div style="font-family:var(--font-head);font-weight:800;font-size:1.2rem;color:var(--accent);margin-bottom:1rem">
+        🖨️ PrintIt</div>
+      <button class="navbar-link w-full" style="text-align:left" onclick="showPage('home');closeMobileNav()">🏠
+        Home</button>
+      <button class="navbar-link w-full" style="text-align:left" onclick="showPage('order');closeMobileNav()">📄 New
+        Order</button>
+      <button class="navbar-link w-full" style="text-align:left" onclick="showPage('shop');closeMobileNav()">🛒
+        Shop</button>
+      <button class="navbar-link w-full" style="text-align:left" onclick="showPage('tracker');closeMobileNav()">📦 Track
+        Order</button>
+      <button class="navbar-link w-full" style="text-align:left" onclick="showPage('printbot');closeMobileNav()">🤖
+        PrintBot</button>
+      <div style="flex:1"></div>
+      <div style="display:flex;gap:.75rem;margin-top:1rem;align-items:center">
+        <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        <button class="btn btn-ghost btn-sm" onclick="logout();closeMobileNav()">Logout 🚪</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: LANDING
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-landing">
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-shape shape1"></div>
+        <div class="hero-shape shape2"></div>
+        <div class="hero-shape shape3"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🚀 The smarter way to print on campus</div>
+        <h1 class="hero-title">
+          Print. Bind.<br><span>Pick up. Done.</span>
+        </h1>
+        <p class="hero-sub">No more running to the library at 11pm. We got you.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary btn-lg" onclick="showPage('register')">Start Your Order →</button>
+          <button class="btn btn-secondary btn-lg" onclick="showPage('tracker')">Track Order</button>
+        </div>
+        <div class="trust-badges">
+          <div class="trust-badge">📦 500+ orders this semester</div>
+          <div class="trust-badge">⚡ Ready in 2hrs</div>
+          <div class="trust-badge">💸 Cheapest on campus</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: REGISTER
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-register" class="hidden">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-logo">🖨️ PrintIt</div>
+        <h1 class="auth-title">Create Account</h1>
+        <p class="auth-sub">Join 500+ students who stopped standing in queues.</p>
+        <form id="register-form" onsubmit="handleRegister(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name *</label>
+            <input class="form-input" id="reg-name" type="text" placeholder="Rahul Sharma" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">College Email *</label>
+            <input class="form-input" id="reg-email" type="email" placeholder="2021cs001@college.edu"
+              autocomplete="email" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group">
+              <label class="form-label" for="reg-sid">Student ID *</label>
+              <input class="form-input" id="reg-sid" type="text" placeholder="2021CS001" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone *</label>
+              <input class="form-input" id="reg-phone" type="tel" placeholder="9876543210" maxlength="10" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-hostel">Hostel (optional)</label>
+            <select class="form-input" id="reg-hostel">
+              <option value="">— Select Hostel —</option>
+              <option>Boys Hostel A</option>
+              <option>Boys Hostel B</option>
+              <option>Boys Hostel C</option>
+              <option>Boys Hostel D</option>
+              <option>Boys Hostel H</option>
+              <option>Boys Hostel J</option>
+              <option>Boys Hostel K</option>
+              <option>Boys Hostel L</option>
+              <option>Boys Hostel M</option>
+              <option>Boys Hostel O</option>
+              <option>Girls Hostel E</option>
+              <option>Girls Hostel G</option>
+              <option>Girls Hostel I</option>
+              <option>Girls Hostel N</option>
+              <option>Girls Hostel PG</option>
+              <option>Girls Hostel Q</option>
+              <option>Girls Hostel FRF/G</option>
+              <option>Faculty Quarters</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-pw">Password *</label>
+            <div class="input-wrap">
+              <input class="form-input" id="reg-pw" type="password" placeholder="Min 6 characters"
+                autocomplete="new-password" />
+              <button type="button" class="input-icon" onclick="togglePw('reg-pw',this)">👁️</button>
+            </div>
+            <div class="pw-strength" id="pw-strength-bar"></div>
+            <div class="pw-strength-label" id="pw-strength-lbl"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-cpw">Confirm Password *</label>
+            <div class="input-wrap">
+              <input class="form-input" id="reg-cpw" type="password" placeholder="Repeat password"
+                autocomplete="new-password" />
+              <button type="button" class="input-icon" onclick="togglePw('reg-cpw',this)">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full" style="margin-top:.5rem">Create Account 🚀</button>
+        </form>
+        <p class="auth-footer">Already have an account? <span onclick="showPage('login')">Login →</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: LOGIN
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-login" class="hidden">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-logo">🖨️ PrintIt</div>
+        <h1 class="auth-title">Welcome back!</h1>
+        <p class="auth-sub">Your assignments won't print themselves. Let's go! 🖨️</p>
+        <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-input" id="login-email" type="email" placeholder="your@college.edu"
+              autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-pw">Password</label>
+            <div class="input-wrap">
+              <input class="form-input" id="login-pw" type="password" placeholder="••••••••"
+                autocomplete="current-password" />
+              <button type="button" class="input-icon" onclick="togglePw('login-pw',this)">👁️</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem">
+            <label class="remember-row"><input type="checkbox" id="login-remember" /> Remember me</label>
+            <span style="font-size:.85rem;color:var(--accent);cursor:pointer;font-weight:600"
+              onclick="forgotPassword()">Forgot password?</span>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Login →</button>
+        </form>
+        <p class="auth-footer">New here? <span onclick="showPage('register')">Create an account</span></p>
+        <div
+          style="margin-top:1rem;padding:.9rem;background:var(--accent-light);border-radius:var(--radius-sm);font-size:.8rem;color:var(--text2);text-align:center">
+          <strong>Demo:</strong> Register first, then login with your credentials.
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: HOME (dashboard)
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-home" class="hidden">
+    <div class="container mt-3">
+      <div class="dashboard-header mb-3">
+        <h2 class="font-head text-accent" id="dash-welcome">Hey 👋 Ready to print?</h2>
+        <p class="text-muted mt-1">What do you want to do today?</p>
+      </div>
+
+      <div class="dash-actions">
+        <div class="dash-card card" onclick="showPage('order')">
+          <div class="dash-card-icon">🖨️</div>
+          <h3>New Order</h3>
+          <p>Start a new print job</p>
+        </div>
+        <div class="dash-card card" onclick="showPage('tracker')">
+          <div class="dash-card-icon">📦</div>
+          <h3>Track Order</h3>
+          <p>Check delivery status</p>
+        </div>
+        <div class="dash-card card" onclick="showPage('shop')">
+          <div class="dash-card-icon">🛒</div>
+          <h3>Shop Stationery</h3>
+          <p>Pens, notebooks & more</p>
+        </div>
+        <div class="dash-card card" onclick="showPage('printbot')">
+          <div class="dash-card-icon">🤖</div>
+          <h3>Ask PrintBot</h3>
+          <p>Your AI print assistant</p>
+        </div>
+      </div>
+
+      <div class="recent-orders mt-3 mb-3">
+        <h3 class="font-head mb-2">Recent Orders</h3>
+        <div id="recent-orders-list">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: ORDER (multi-step flow)
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-order" class="hidden">
+    <div class="order-container container mt-2 mb-3">
+      <!-- Stepper -->
+      <div class="stepper-wrap">
+        <div class="stepper" id="order-stepper">
+          <div class="step active" onclick="goToStep(1)">
+            <div class="step-circle">1</div>
+            <div class="step-label">Upload</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" onclick="goToStep(2)">
+            <div class="step-circle">2</div>
+            <div class="step-label">Print Options</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" onclick="goToStep(3)">
+            <div class="step-circle">3</div>
+            <div class="step-label">Stationery</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" onclick="goToStep(4)">
+            <div class="step-circle">4</div>
+            <div class="step-label">Delivery</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" onclick="goToStep(5)">
+            <div class="step-circle">5</div>
+            <div class="step-label">Summary</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" onclick="goToStep(6)">
+            <div class="step-circle">6</div>
+            <div class="step-label">Payment</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Upload -->
+      <div class="order-step" id="step-1">
+        <h2 class="font-head mb-1">Upload Files 📄</h2>
+        <p class="text-muted mb-2">Accepts PDF, DOC, DOCX. Max 20MB per file.</p>
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()"
+          ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+          <div class="upload-icon">📁</div>
+          <p class="upload-text">Drop your assignment here. We won't judge the formatting. 📄</p>
+          <p class="text-xs text-muted mt-1">Or click to browse</p>
+          <input type="file" id="file-input" class="hidden" multiple accept=".pdf,.doc,.docx"
+            onchange="handleFileSelect(event)">
+        </div>
+        <div id="file-list" class="file-list mt-2"></div>
+        <div class="step-actions mt-3">
+          <button class="btn btn-primary" id="btn-next-1" onclick="nextStep(1)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Print Options -->
+      <div class="order-step hidden" id="step-2">
+        <h2 class="font-head mb-1">Print Options 🖨️</h2>
+
+        <div class="options-grid">
+          <div class="option-group">
+            <label class="form-label">Print Type</label>
+            <div class="toggle-cards">
+              <div class="toggle-card active" data-type="bw" onclick="selectPrintType('bw')">
+                <div class="tc-icon">⬛</div>
+                <div class="tc-title">B/W</div>
+                <div class="tc-price">₹1.50/page</div>
+              </div>
+              <div class="toggle-card" data-type="color" onclick="selectPrintType('color')">
+                <div class="tc-icon">🎨</div>
+                <div class="tc-title">Color</div>
+                <div class="tc-price">₹8/page</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="form-label">Sides</label>
+            <div class="pill-selector">
+              <div class="pill active" data-side="single" onclick="selectSides('single')">Single-sided</div>
+              <div class="pill" data-side="double" onclick="selectSides('double')">Double-sided</div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="form-label">Copies</label>
+            <div class="stepper-input">
+              <button onclick="updateCopies(-1)">-</button>
+              <input type="number" id="copies-input" value="1" min="1" max="10" readonly>
+              <button onclick="updateCopies(1)">+</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label class="form-label">Paper Size</label>
+            <div class="pill-selector" id="paper-size-selector">
+              <div class="pill active" data-size="A4" onclick="selectPaperSize('A4')">A4</div>
+              <div class="pill" data-size="A3" onclick="selectPaperSize('A3')">A3</div>
+              <div class="pill" data-size="Letter" onclick="selectPaperSize('Letter')">Letter</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="option-group mt-3">
+          <label class="form-label mb-1">Binding</label>
+          <div class="binding-cards">
+            <div class="binding-card active" data-bind="none" onclick="selectBinding('none')">
+              <div class="bc-icon">📎</div>
+              <div class="bc-title">No Binding</div>
+              <div class="bc-price">Free</div>
+            </div>
+            <div class="binding-card" data-bind="staple" onclick="selectBinding('staple')">
+              <div class="bc-icon">📌</div>
+              <div class="bc-title">Staple</div>
+              <div class="bc-price">₹5</div>
+            </div>
+            <div class="binding-card" data-bind="spiral" onclick="selectBinding('spiral')">
+              <div class="bc-icon">🌀</div>
+              <div class="bc-title">Spiral Binding</div>
+              <div class="bc-price">₹30</div>
+            </div>
+            <div class="binding-card" data-bind="hardcover" onclick="selectBinding('hardcover')">
+              <div class="bc-icon">📚</div>
+              <div class="bc-title">Hard Cover</div>
+              <div class="bc-price">₹80</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-cost-preview card mt-3">
+          <div>
+            <div class="text-sm text-muted">Print Subtotal</div>
+            <div class="font-head fw-800 text-accent" style="font-size:1.5rem" id="print-subtotal">₹0</div>
+          </div>
+        </div>
+
+        <div class="step-actions mt-3">
+          <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(2)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Stationery -->
+      <div class="order-step hidden" id="step-3">
+        <h2 class="font-head">While you're here... grab some supplies? 🛒</h2>
+        <p class="text-muted mb-2">Add stationery to your order — picked up or delivered with your prints.</p>
+
+        <div class="stationery-grid" id="stationery-grid">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="live-cost-preview card mt-3">
+          <div>
+            <div class="text-sm text-muted">Stationery Subtotal</div>
+            <div class="font-head fw-800 text-accent" style="font-size:1.5rem" id="stat-subtotal">₹0</div>
+          </div>
+        </div>
+
+        <div class="step-actions mt-3">
+          <button class="btn btn-ghost" onclick="nextStep(3)">Skip for now</button>
+          <button class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Delivery -->
+      <div class="order-step hidden" id="step-4">
+        <h2 class="font-head mb-2">How do you want it? 🚀</h2>
+
+        <div class="delivery-modes">
+          <div class="delivery-mode-card" data-mode="pickup" onclick="selectDeliveryMode('pickup')">
+            <div class="dm-icon">🏪</div>
+            <h3>PICKUP</h3>
+            <p>Free</p>
+            <p class="text-xs text-muted mt-1">Pick up from the campus print shop</p>
+          </div>
+          <div class="delivery-mode-card" data-mode="hostel" onclick="selectDeliveryMode('hostel')">
+            <div class="dm-icon">🏠</div>
+            <h3>HOSTEL DELIVERY</h3>
+            <p>₹20</p>
+            <p class="text-xs text-muted mt-1">Straight to your hostel room</p>
+          </div>
+        </div>
+
+        <div id="pickup-options" class="hidden mt-3 card">
+          <h4 class="mb-1">Select Pickup Slot</h4>
+          <div class="slot-grid" id="pickup-slot-grid"></div>
+        </div>
+
+        <div id="hostel-options" class="hidden mt-3 card">
+          <h4 class="mb-1">Hostel Details</h4>
+          <div class="form-group">
+            <label class="form-label">Hostel Name *</label>
+            <select class="form-input" id="order-hostel">
+              <option value="">— Select Hostel —</option>
+              <option>Boys Hostel A</option>
+              <option>Boys Hostel B</option>
+              <option>Boys Hostel C</option>
+              <option>Boys Hostel D</option>
+              <option>Boys Hostel H</option>
+              <option>Boys Hostel J</option>
+              <option>Boys Hostel K</option>
+              <option>Boys Hostel L</option>
+              <option>Boys Hostel M</option>
+              <option>Boys Hostel O</option>
+              <option>Girls Hostel E</option>
+              <option>Girls Hostel G</option>
+              <option>Girls Hostel I</option>
+              <option>Girls Hostel N</option>
+              <option>Girls Hostel PG</option>
+              <option>Girls Hostel Q</option>
+              <option>Girls Hostel FRF/G</option>
+              <option>Faculty Quarters</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Delivery Note (Optional)</label>
+            <textarea class="form-input" id="order-note" placeholder="Leave at door / Call first..."></textarea>
+          </div>
+          <h4 class="mb-1 mt-2">Select Delivery Window *</h4>
+          <div class="slot-grid" id="delivery-slot-grid"></div>
+          <p class="text-xs text-muted mt-2">ℹ️ Our delivery person is a 2nd-year CS student on a cycle. Be nice.
+            🚲<br>Within 3 hours of your chosen slot 📦</p>
+        </div>
+
+        <div class="step-actions mt-3">
+          <button class="btn btn-secondary" onclick="goToStep(3)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(4)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Summary -->
+      <div class="order-step hidden" id="step-5">
+        <h2 class="font-head mb-2">Cost Summary 🧾</h2>
+
+        <div class="summary-card card">
+          <div class="summary-section">
+            <div class="flex justify-between items-center mb-1">
+              <span class="fw-700">Printing</span>
+              <button class="btn btn-ghost btn-sm" onclick="goToStep(2)">Edit</button>
+            </div>
+            <div id="sum-printing-lines" class="text-sm text-muted"></div>
+          </div>
+
+          <div class="summary-section mt-2">
+            <div class="flex justify-between items-center mb-1">
+              <span class="fw-700">Stationery</span>
+              <button class="btn btn-ghost btn-sm" onclick="goToStep(3)">Edit</button>
+            </div>
+            <div id="sum-stationery-lines" class="text-sm text-muted"></div>
+          </div>
+
+          <div class="summary-section mt-2">
+            <div class="flex justify-between items-center mb-1">
+              <span class="fw-700">Delivery</span>
+              <button class="btn btn-ghost btn-sm" onclick="goToStep(4)">Edit</button>
+            </div>
+            <div id="sum-delivery-lines" class="text-sm text-muted"></div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="flex justify-between mb-1">
+            <span>Subtotal</span>
+            <span id="sum-subtotal">₹0</span>
+          </div>
+
+          <div class="promo-section mt-2 mb-2">
+            <div class="flex gap-1">
+              <input type="text" class="form-input" id="promo-code" placeholder="Promo code (e.g. PRINT10)">
+              <button class="btn btn-secondary" onclick="applyPromo()">Apply</button>
+            </div>
+            <div id="promo-msg" class="text-sm mt-1"></div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="flex justify-between items-center">
+            <span class="font-head fw-800" style="font-size:1.2rem">Total</span>
+            <span class="font-head fw-800 text-accent" style="font-size:1.8rem" id="sum-total">₹0</span>
+          </div>
+        </div>
+
+        <p class="text-center text-sm text-muted mt-2">Cheaper than the canteen printer AND it actually works. 😌</p>
+
+        <div class="step-actions mt-3">
+          <button class="btn btn-secondary" onclick="goToStep(4)">← Back</button>
+          <button class="btn btn-primary" onclick="nextStep(5)">Proceed to Payment →</button>
+        </div>
+      </div>
+
+      <!-- Step 6: Payment -->
+      <div class="order-step hidden" id="step-6">
+        <h2 class="font-head mb-2">Payment 💳</h2>
+
+        <div class="payment-modes mb-3">
+          <div class="pay-mode-card active" data-pay="upi" onclick="selectPayMode('upi')">📱 UPI</div>
+          <div class="pay-mode-card" data-pay="card" onclick="selectPayMode('card')">💳 Card</div>
+          <div class="pay-mode-card" data-pay="netbanking" onclick="selectPayMode('netbanking')">🏦 Net Banking</div>
+          <div class="pay-mode-card" data-pay="cod" onclick="selectPayMode('cod')">💵 Cash on Delivery</div>
+        </div>
+
+        <div id="pay-upi" class="pay-view">
+          <div class="qr-placeholder mb-2"></div>
+          <div class="form-group">
+            <label class="form-label">UPI ID</label>
+            <input type="text" class="form-input" placeholder="yourname@upi" id="pay-upi-id">
+          </div>
+          <p class="text-xs text-muted">Any UPI app works — GPay, PhonePe, Paytm</p>
+        </div>
+
+        <div id="pay-card" class="pay-view hidden">
+          <div class="cc-visual mb-2" id="cc-visual">
+            <div class="cc-front">
+              <div class="cc-logo">💳</div>
+              <div class="cc-num" id="cc-v-num">XXXX XXXX XXXX XXXX</div>
+              <div class="flex justify-between mt-2">
+                <div class="cc-name" id="cc-v-name">NAME ON CARD</div>
+                <div class="cc-exp" id="cc-v-exp">MM/YY</div>
+              </div>
+            </div>
+            <div class="cc-back hidden">
+              <div class="cc-stripe"></div>
+              <div class="cc-cvv-band">
+                <span id="cc-v-cvv">XXX</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-input" id="pay-cc-num" maxlength="19" placeholder="0000 0000 0000 0000"
+              oninput="updateCCVisual()">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name on Card</label>
+            <input type="text" class="form-input" id="pay-cc-name" placeholder="John Doe" oninput="updateCCVisual()">
+          </div>
+          <div class="flex gap-1">
+            <div class="form-group flex-1">
+              <label class="form-label">Expiry</label>
+              <input type="text" class="form-input" id="pay-cc-exp" placeholder="MM/YY" maxlength="5"
+                oninput="updateCCVisual()">
+            </div>
+            <div class="form-group flex-1">
+              <label class="form-label">CVV</label>
+              <input type="password" class="form-input" id="pay-cc-cvv" placeholder="123" maxlength="3"
+                oninput="updateCCVisual()" onfocus="flipCC(true)" onblur="flipCC(false)">
+            </div>
+          </div>
+        </div>
+
+        <div id="pay-netbanking" class="pay-view hidden">
+          <div class="form-group">
+            <label class="form-label">Select Bank</label>
+            <select class="form-input">
+              <option>SBI</option>
+              <option>HDFC</option>
+              <option>ICICI</option>
+              <option>Axis</option>
+              <option>Kotak</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Holder Name</label>
+            <input type="text" class="form-input" placeholder="Your Name">
+          </div>
+        </div>
+
+        <div id="pay-cod" class="pay-view hidden">
+          <p class="text-muted">You can pay using cash when your order is delivered or picked up.</p>
+        </div>
+
+        <div class="mt-3">
+          <button class="btn btn-primary w-full btn-lg" id="btn-pay" onclick="processPayment()">Pay <span
+              id="pay-btn-amt">₹0</span></button>
+        </div>
+        <div class="step-actions mt-2 justify-center">
+          <button class="btn btn-ghost" onclick="goToStep(5)">← Back to Summary</button>
+        </div>
+      </div>
+
+      <!-- Order Confirmation Overlay -->
+      <div id="order-success-overlay" class="hidden">
+        <div class="success-card">
+          <div class="success-icon">✅</div>
+          <h2 class="font-head text-accent mb-1">Order Confirmed!</h2>
+          <div class="order-id-box mb-2">Order ID: <span id="succ-order-id" class="fw-800">PIT-2024-XXXX</span></div>
+          <div class="text-left text-sm mb-2" id="succ-details" style="line-height:1.6">
+          </div>
+          <div class="flex justify-center gap-1 mt-2">
+            <button class="btn btn-primary" onclick="showPage('tracker')">Track My Order 📦</button>
+            <button class="btn btn-secondary" onclick="showPage('home')">Back to Home</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: SHOP (stationery standalone)
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-shop" class="hidden">
+    <div class="shop-container container mt-2 mb-3">
+      <div class="shop-header">
+        <h2 class="font-head">Shop 🛒</h2>
+        <p class="text-muted mt-1">Everything you need. Delivered to your door or picked up with your prints.</p>
+      </div>
+
+      <div class="shop-filters-bar mt-3 mb-2">
+        <div class="filter-pills">
+          <button class="pill active" data-cat="all" onclick="filterShop('all')">All</button>
+          <button class="pill" data-cat="writing" onclick="filterShop('writing')">✏️ Writing</button>
+          <button class="pill" data-cat="paper" onclick="filterShop('paper')">📄 Paper</button>
+          <button class="pill" data-cat="org" onclick="filterShop('org')">🗂️ Organization</button>
+          <button class="pill" data-cat="geom" onclick="filterShop('geom')">📐 Geometry</button>
+        </div>
+        <div class="shop-sort">
+          <select id="shop-sort" class="form-input" onchange="sortShop()">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="shop-results-count mb-2 text-sm text-muted fw-600" id="shop-results-count">Showing 12 items</div>
+
+      <div class="shop-grid" id="full-shop-grid">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CART DRAWER ───────────────────────────────────────────────────────────── -->
+  <div id="cart-drawer-overlay" class="drawer-overlay hidden" onclick="closeCartDrawer()"></div>
+  <div id="cart-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h3 class="font-head m-0">Your Cart 🛒</h3>
+      <button class="btn btn-ghost" onclick="closeCartDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Populated via JS -->
+    </div>
+    <div class="drawer-footer">
+      <div class="flex justify-between mb-1 fw-600 text-sm">
+        <span>Subtotal</span>
+        <span id="cart-drawer-subtotal">₹0</span>
+      </div>
+      <p class="text-xs text-muted mb-2">Print charges calculated at checkout</p>
+      <div class="flex gap-1 flex-col">
+        <button class="btn btn-primary w-full" onclick="checkoutFromCart()">Checkout →</button>
+        <button class="btn btn-ghost w-full" onclick="closeCartDrawer(); showPage('shop');">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WISHLIST DRAWER ───────────────────────────────────────────────────────── -->
+  <div id="wishlist-drawer-overlay" class="drawer-overlay hidden" onclick="closeWishlistDrawer()"></div>
+  <div id="wishlist-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h3 class="font-head m-0">Wishlist ❤️</h3>
+      <button class="btn btn-ghost" onclick="closeWishlistDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container">
+      <!-- Populated via JS -->
+    </div>
+  </div>
+
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: TRACKER
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-tracker" class="hidden">
+    <div class="container mt-3 mb-4">
+      <div class="text-center mb-3">
+        <h2 class="font-head text-4xl">Track Your Order 📦</h2>
+        <p class="text-muted mt-1">Enter your Order ID or pick from your recent orders below.</p>
+      </div>
+
+      <!-- Search Box -->
+      <div class="card mx-auto mb-3" style="max-width: 600px; padding: 1.5rem">
+        <div class="flex gap-1">
+          <input type="text" id="track-id-input" class="form-input flex-1 font-mono text-lg"
+            placeholder="Enter Order ID (e.g. PIT-2024-0042)">
+          <button class="btn btn-primary" onclick="trackOrderSubmit()">Track</button>
+        </div>
+      </div>
+
+      <!-- Tracker Result Card -->
+      <div id="tracker-result-card" class="card mx-auto mb-4 hidden"
+        style="max-width: 700px; padding: 0; overflow: hidden; animation: slideDown 0.4s ease forwards;">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- My Orders List -->
+      <div class="mx-auto" style="max-width: 700px;">
+        <h3 class="font-head mb-2 text-xl">My Orders</h3>
+        <div id="tracker-orders-list" class="flex flex-col gap-1">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: PRINTBOT
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-printbot" class="hidden" style="height: calc(100vh - 60px);">
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="flex items-center gap-1">
+          <div class="bot-avatar">🤖</div>
+          <div>
+            <h2 class="font-head m-0 text-lg">Ask PrintBot</h2>
+            <p class="text-xs text-muted">Your campus print assistant. Smarter than the guy at the counter.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <!-- Populated via JS -->
+      </div>
+
+      <div class="chat-quick-replies" id="chat-quick-replies">
+        <button class="chip" onclick="sendQuickReply('💰 Calculate print cost')">💰 Calculate print cost</button>
+        <button class="chip" onclick="sendQuickReply('📦 Track my order')">📦 Track my order</button>
+        <button class="chip" onclick="sendQuickReply('🛒 Recommend stationery')">🛒 Recommend stationery</button>
+        <button class="chip" onclick="sendQuickReply('🚲 Hostel delivery info')">🚲 Hostel delivery info</button>
+        <button class="chip" onclick="sendQuickReply('🏷️ Promo codes')">🏷️ Promo codes</button>
+        <button class="chip" onclick="sendQuickReply('📋 Binding options')">📋 Binding options</button>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" class="form-input" placeholder="Ask PrintBot anything..."
+          onkeypress="if(event.key === 'Enter') sendChatMessage()">
+        <button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="sendChatMessage()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════════════════════════════════
+     PAGE: PROFILE
+════════════════════════════════════════════════════════════════════════════ -->
+  <div id="page-profile" class="hidden">
+    <div class="placeholder-page">
+      <div class="placeholder-emoji">👤</div>
+      <h2 class="placeholder-title font-head">My Profile</h2>
+      <p class="placeholder-sub">View your details, past orders, wishlist, and reorder — coming soon!</p>
+      <button class="btn btn-ghost" onclick="logout()">Logout 🚪</button>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">🖨️ PrintIt</div>
+          <p>From your laptop to your hands, fast.<br />made with ☕ by Sargun</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#">New Order</a>
+          <a href="#">Stationery Shop</a>
+          <a href="#">Track Order</a>
+          <a href="#">Ask PrintBot</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQs</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Campus</h4>
+          <a href="#">Print Shop Location</a>
+          <a href="#">Hostel Delivery Map</a>
+          <a href="#">Pricing Guide</a>
+          <a href="#">Become a Partner</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 PrintIt. All rights reserved.</span>
+        <span>PrintIt is not responsible for last-minute submissions. 😅</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // inline helpers needed before app.js fully initialises
+    function togglePw(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.type = el.type === 'password' ? 'text' : 'password';
+      btn.textContent = el.type === 'password' ? '👁️' : '🙈';
+    }
+  </script>
+</body>
+
+</html>
